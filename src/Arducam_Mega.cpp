@@ -10,11 +10,26 @@
  */
 
 #include "Arducam_Mega.h"
+#include "Arducam/ArducamSpi.h"
 
 Arducam_Mega::Arducam_Mega(int CS)
 {
+    arducamSpiSetBus(nullptr);
     cameraInfo = createArducamCamera(CS);
 }
+
+Arducam_Mega::Arducam_Mega(int CS, SPIClass& spi)
+{
+    arducamSpiSetBus(&spi);
+    cameraInfo = createArducamCamera(CS);
+}
+
+Arducam_Mega::Arducam_Mega(int CS, SPIClass* spi)
+{
+    arducamSpiSetBus(spi);
+    cameraInfo = createArducamCamera(CS);
+}
+
 CamStatus Arducam_Mega::reset(void)
 {
     return ::reset(&cameraInfo);
@@ -183,4 +198,3 @@ ArducamCamera* Arducam_Mega::getCameraInstance(void)
 {
     return &cameraInfo;
 }
-

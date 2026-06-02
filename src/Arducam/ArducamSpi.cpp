@@ -13,18 +13,25 @@
 #include <Arduino.h>
 #include <SPI.h>
 
+static SPIClass* arducamSpi = &SPI;
+
+void arducamSpiSetBus(SPIClass* spi)
+{
+    arducamSpi = spi ? spi : &SPI;
+}
+
 void arducamSpiBegin(void)
 {
-    return SPI.begin();
+    arducamSpi->begin();
 }
 
 uint8_t arducamSpiTransfer(uint8_t data)
 {
-    return SPI.transfer(data);
+    return arducamSpi->transfer(data);
 }
 
 void arducamSpiTransferBlock(uint8_t *buff,uint16_t len){
-    return SPI.transfer(buff,len);
+    arducamSpi->transfer(buff,len);
 }
 
 void arducamSpiCsHigh(int pin)

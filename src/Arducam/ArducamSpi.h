@@ -14,6 +14,10 @@
 #include "stdint.h"
 
 #ifdef __cplusplus
+class SPIClass;
+
+void arducamSpiSetBus(SPIClass* spi);
+
 extern "C" {
 #endif
 

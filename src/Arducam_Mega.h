@@ -13,6 +13,8 @@
 #define __SMARTSPICAM_H
 #include "Arducam/ArducamCamera.h"
 
+class SPIClass;
+
 /**
  * @file Arducam_Mega.h
  * @author Arducam
@@ -22,7 +24,7 @@
  */
 /**
  * @brief Arducam Mega Class
-*/
+ */
 class Arducam_Mega
 {
   private:
@@ -40,14 +42,34 @@ class Arducam_Mega
     //! @param cs enable pin
     //!
     //**********************************************
-    Arducam_Mega(int cs); 
+    Arducam_Mega(int cs);
+
+    //**********************************************
+    //!
+    //! @brief Constructor of camera class
+    //!
+    //! @param cs enable pin
+    //! @param spi SPIClass instance
+    //!
+    //**********************************************
+    Arducam_Mega(int cs, SPIClass& spi);
+
+    //**********************************************
+    //!
+    //! @brief Constructor of camera class
+    //!
+    //! @param cs enable pin
+    //! @param spi SPIClass pointer
+    //!
+    //**********************************************
+    Arducam_Mega(int cs, SPIClass* spi);
 
     //**********************************************
     //!
     //! @brief reset camera
     //!
     //**********************************************
-    CamStatus reset(void); 
+    CamStatus reset(void);
     //**********************************************
     //!
     //! @brief Initialize the configuration of the camera module
@@ -206,7 +228,7 @@ class Arducam_Mega
     //!
     //! @brief Get auto focus status
     //!
-    //! @return Return 0x10：focus is finished 
+    //! @return Return 0x10：focus is finished
     //!
     //! @note Only `5MP` cameras support auto focus control
     //**********************************************
@@ -216,14 +238,13 @@ class Arducam_Mega
     //!
     //! @brief Set manual focus mode
     //!
-    //! @param  value of VCM code 
+    //! @param  value of VCM code
     //!
     //! @return Return operation status
     //!
     //! @note Only `5MP` cameras support maunal focus control
     //**********************************************
     CamStatus setManualFocus(uint16_t val);
-
 
     //**********************************************
     //!
@@ -265,7 +286,7 @@ class Arducam_Mega
     //!
     //**********************************************
     CamStatus setBrightness(CAM_BRIGHTNESS_LEVEL level);
-        //**********************************************
+    //**********************************************
     //!
     //! @brief Set Sharpness level
     //!
